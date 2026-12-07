@@ -182,4 +182,14 @@ p{margin:0 0 1rem}
   .product__content{grid-area:2/1}
 }
 @media (min-width:900px){#grille{grid-template-columns:repeat(3,1fr)}}
+
+.login-page{display:flex;flex-direction:column;gap:10px;width:min(100% - 2rem,363px);margin-inline:auto;padding-block:30px var(--space-section)}
+.login-page__head{display:flex;flex-direction:column;align-items:center;gap:10px}
+.login-page__logo{width:128px;height:128px;border-radius:50%}
+.login-page__baseline{margin:0;font-size:var(--fs-body-lg);text-align:center}
+.login-page__form{display:flex;flex-direction:column;gap:10px;padding-top:40px}
+.login-page__form .form-msg{margin:0}
+.login-page__lost{margin:0;padding-block:6px;text-align:right;font-size:.75rem}
+.login-page__lost a:hover{color:var(--primary-deep)}
+.login-page__signup{margin:0;padding:40px 0 6px;text-align:center}
 .product__intro .cover{font-size:clamp(3rem,8vw,6rem)}
