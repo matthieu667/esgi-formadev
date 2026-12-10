@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import Utils from "../js/utils.js";
 import Catalogue from "../js/data.js";
 
-const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser } = Utils;
+const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier } = Utils;
 const { FORMATIONS, CATEGORIES } = Catalogue;
 
 describe("normaliser", () => {
@@ -53,6 +53,19 @@ describe("filtrerFormations", () => {
     const avant = FORMATIONS.map((f) => f.id);
     filtrerFormations(FORMATIONS, { tri: "prix-desc" });
     expect(FORMATIONS.map((f) => f.id)).toEqual(avant);
+  });
+});
+
+describe("totalPanier", () => {
+  it("vaut 0 pour un panier vide", () => {
+    expect(totalPanier([], FORMATIONS)).toBe(0);
+  });
+  it("additionne le prix des formations du panier", () => {
+    const [a, b] = FORMATIONS;
+    expect(totalPanier([a.id, b.id], FORMATIONS)).toBe(a.prix + b.prix);
+  });
+  it("ignore un identifiant inconnu", () => {
+    expect(totalPanier(["inconnue", FORMATIONS[0].id], FORMATIONS)).toBe(FORMATIONS[0].prix);
   });
 });
 
