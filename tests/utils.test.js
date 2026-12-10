@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import Utils from "../js/utils.js";
 import Catalogue from "../js/data.js";
 
-const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier } = Utils;
+const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier, validerContact } = Utils;
 const { FORMATIONS, CATEGORIES } = Catalogue;
 
 describe("normaliser", () => {
@@ -66,6 +66,19 @@ describe("totalPanier", () => {
   });
   it("ignore un identifiant inconnu", () => {
     expect(totalPanier(["inconnue", FORMATIONS[0].id], FORMATIONS)).toBe(FORMATIONS[0].prix);
+  });
+});
+
+describe("validerContact", () => {
+  it("accepte un formulaire complet", () => {
+    expect(validerContact({ nom: "Ada", email: "ada@domaine.fr", message: "Bonjour, une question." })).toEqual({});
+  });
+  it("signale chaque champ vide", () => {
+    expect(Object.keys(validerContact({}))).toEqual(["nom", "email", "message"]);
+  });
+  it("refuse un message trop court et un e-mail invalide", () => {
+    const erreurs = validerContact({ nom: "Ada", email: "ada@domaine", message: "  court  " });
+    expect(Object.keys(erreurs)).toEqual(["email", "message"]);
   });
 });
 
