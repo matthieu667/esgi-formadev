@@ -67,4 +67,5 @@
 
   window.addEventListener("storage", majCompteur);
   majCompteur();
+  window.Panier = { lire: lirePanier, ecrire: ecrirePanier, majCompteur, notifier };
 })();
